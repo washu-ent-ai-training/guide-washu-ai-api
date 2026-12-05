@@ -10,21 +10,25 @@ set -euo pipefail
 : "${WASHU_AI_TOKEN_URL:?}" "${WASHU_AI_CLIENT_ID:?}" "${WASHU_AI_CLIENT_SECRET:?}"
 : "${WASHU_AI_SCOPE:?}" "${WASHU_AI_API_KEY:?}" "${WASHU_AI_GATEWAY:?}" "${WASHU_AI_MODEL:?}"
 
-TOKEN=$(curl -s -X POST "$WASHU_AI_TOKEN_URL" \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  --data-urlencode "grant_type=client_credentials" \
-  --data-urlencode "client_id=$WASHU_AI_CLIENT_ID" \
-  --data-urlencode "client_secret=$WASHU_AI_CLIENT_SECRET" \
-  --data-urlencode "scope=$WASHU_AI_SCOPE" \
+# The client secret is sent on stdin (@-), not as a command-line argument, so other users on a shared
+# machine can't see it in the process list. -f makes curl fail clearly on HTTP errors.
+TOKEN=$(printf 'grant_type=client_credentials&client_id=%s&client_secret=%s&scope=%s' \
+    "$(python3 -c 'import os,urllib.parse as u; print(u.quote(os.environ["WASHU_AI_CLIENT_ID"], safe=""))')" \
+    "$(python3 -c 'import os,urllib.parse as u; print(u.quote(os.environ["WASHU_AI_CLIENT_SECRET"], safe=""))')" \
+    "$(python3 -c 'import os,urllib.parse as u; print(u.quote(os.environ["WASHU_AI_SCOPE"], safe=""))')" \
+  | curl -sf -X POST "$WASHU_AI_TOKEN_URL" \
+      -H "Content-Type: application/x-www-form-urlencoded" --data-binary @- \
   | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
 
 # Look up this model's base_url in the discovery list (each model has its own).
-BASE_URL=$(curl -s "$WASHU_AI_GATEWAY/discovery/v1/getConfiguration" \
+BASE_URL=$(curl -sf "$WASHU_AI_GATEWAY/discovery/v1/getConfiguration" \
   -H "Authorization: Bearer $TOKEN" -H "X-Api-Key: $WASHU_AI_API_KEY" \
   | python3 -c "import sys,json; m=sys.argv[1]; print(next(x['base_url'] for x in json.load(sys.stdin)['models'] if x['id']==m))" "$WASHU_AI_MODEL")
 
 # OpenAI-format models: <base_url>/chat/completions
-curl -s -X POST "$BASE_URL/chat/completions" \
+# (The token and API key are in -H arguments here for readability. On a shared machine, put the headers in a
+#  file only you can read and pass it with  -H @headers.txt  instead.)
+curl -sf -X POST "$BASE_URL/chat/completions" \
   -H "Authorization: Bearer $TOKEN" \
   -H "X-Api-Key: $WASHU_AI_API_KEY" \
   -H "Content-Type: application/json" \

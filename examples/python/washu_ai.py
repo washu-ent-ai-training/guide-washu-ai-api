@@ -144,12 +144,21 @@ class WashUAI:
         for attempt in range(retries + 1):
             resp = self.session.post(url, headers=self.headers(), json=payload, timeout=120, **kwargs)
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
-                time.sleep(float(resp.headers.get("Retry-After", 2 ** attempt)))
+                time.sleep(self._retry_delay(resp, attempt))
                 continue
             if resp.status_code >= 400:
                 raise RuntimeError(explain_error(resp))
             return resp
         raise RuntimeError("unreachable")
+
+    @staticmethod
+    def _retry_delay(resp: requests.Response, attempt: int, cap: float = 60.0) -> float:
+        """Seconds to wait before retrying: Retry-After if it's a number, else exponential backoff; never over cap."""
+        try:
+            delay = float(resp.headers.get("Retry-After", ""))
+        except ValueError:          # missing, or the HTTP-date form
+            delay = 2 ** attempt
+        return max(0.0, min(delay, cap))
 
 
 def explain_error(resp: requests.Response) -> str:
@@ -163,4 +172,6 @@ def explain_error(resp: requests.Response) -> str:
         429: "Too many requests or out of quota: slow down, or check your quota balance in the portal.",
     }
     hint = hints.get(resp.status_code, "See the response body for details.")
-    return f"HTTP {resp.status_code}. {hint}\n{resp.text[:500]}"
+    # The body is truncated, but it can still echo parts of your request. Don't send these messages to shared
+    # logs if your prompts contain anything sensitive.
+    return f"HTTP {resp.status_code}. {hint}\n{resp.text[:300]}"

@@ -18,7 +18,8 @@
 
 WashU offers secure API access to AI models from OpenAI, Anthropic, Google, and others through a university-managed
 gateway. It's for faculty, researchers, and staff who want to call AI models from their own code, scripts, or apps,
-with requests staying on WashU-secured infrastructure and billing going to a WashU cost center at the providers' rates.
+with requests routed through a WashU-managed gateway under WashU's agreements. Current models, pricing, and
+approvals are on the portal and at [ai.wustl.edu](https://ai.wustl.edu/).
 
 The API itself is only reachable from the WashU network or VPN, so this repository gives you **safe, working examples
 with placeholders**. Your real values come from the portal.
