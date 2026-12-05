@@ -7,7 +7,7 @@ What it does
 
 Before you run it
     1. Create an app in the WashU AI API portal: https://askwashu-api.wustl.edu/
-       (My Apps -> New Subscription). Copy the client secret when it's shown;
+       (log in with your WashU Key, then Create APIM Account). Copy the client secret when it's shown;
        it's displayed only once.
     2. Copy ../../.env.example to ../../.env and fill in your values.
        The portal's Test Config page shows your token URL and scope.

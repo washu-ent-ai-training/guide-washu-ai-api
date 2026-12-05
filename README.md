@@ -26,7 +26,7 @@ with placeholders**. Your real values come from the portal.
 | | |
 |---|---|
 | **Portal** (sign up, get credentials, browse models, code samples) | https://askwashu-api.wustl.edu/ |
-| **Browse models** | https://askwashu-api.wustl.edu/TestDiscovery |
+| **Current models** (providers, capabilities, pricing, which allow PHI) | Listed on the [portal home page](https://askwashu-api.wustl.edu/); after you sign in, Test Discovery shows which your app can use |
 | **Service overview** | [Secure API Access to AI Endpoints](https://it.washu.edu/secure-api-access-to-ai-endpoints/) |
 | **Help** (model access, IP allowlisting, questions) | IT Help Desk: ithelp@wustl.edu · 314-933-3333 |
 
@@ -46,8 +46,8 @@ with placeholders**. Your real values come from the portal.
 
 ## Get started in 5 steps
 
-1. **Create an app** in the [portal](https://askwashu-api.wustl.edu/): **My Apps → New Subscription**. No ticket
-   is required. Copy the **client secret** right away; it's shown only once.
+1. **Sign up** at the [portal](https://askwashu-api.wustl.edu/): log in with your **WashU Key**, then click
+   **Create APIM Account**. No ticket is required. Copy the **client secret** right away; it's shown only once.
 2. **Set up billing:** request a budgeted quota and add a cost center for your app, as the portal describes.
 3. **Open Test Config** in the portal and select your app. It shows your token URL, scope, gateway URL, the model IDs
    you can use, and code samples in cURL, Python, .NET, JavaScript, Go, and PowerShell.
