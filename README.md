@@ -125,7 +125,7 @@ always copy them from discovery or the portal.
 
 ## About this repository
 
-- **Read-only.** Issues and pull requests aren't monitored. Download a copy to adapt the examples.
+- **Read-only, for WashU internal use.** WashU faculty, staff, and students may download a copy and adapt the examples for university work; see [LICENSE](LICENSE).
 - **Placeholders only.** There are no real URLs for internal systems, credentials, or tokens in this repository.
 - **Tested** against the live WashU AI API gateway (December 2026). Use the portal's Test Config samples as the
   reference for your app.
@@ -133,4 +133,4 @@ always copy them from discovery or the portal.
 ---
 
 <p align="center"><sub><b>DRAFT</b> · WashU IT Enterprise AI · Washington University in St. Louis<br>
-Examples are provided as-is for education. The WashU AI API portal and WashU policy govern.</sub></p>
+Examples are provided as-is for education. The WashU AI API portal and WashU policy govern. For WashU internal use; see <a href="LICENSE">LICENSE</a>.</sub></p>
